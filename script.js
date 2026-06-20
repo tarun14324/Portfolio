@@ -1,54 +1,55 @@
-/* ==============================
-   LENIS SMOOTH SCROLL
-============================== */
-
 const lenis = new Lenis({
-    duration: 1.2,
-    smoothWheel: true
+    duration: 0.9,
+    smoothWheel: true,
+    smoothTouch: true
 });
 
-function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-}
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
 
-requestAnimationFrame(raf);
-
-/* ==============================
-   GSAP REGISTER
-============================== */
+gsap.ticker.lagSmoothing(0);
 
 gsap.registerPlugin(ScrollTrigger);
+
+lenis.on("scroll", ScrollTrigger.update);
 
 /* ==============================
    HERO ANIMATION
 ============================== */
 
 gsap.from(".badge", {
-    y: -40,
+    y: -25,
     opacity: 0,
-    duration: 1
+    duration: 0.8
 });
 
 gsap.from(".hero h1", {
-    y: 100,
-    opacity: 0,
-    duration: 1.2,
-    delay: .2
-});
-
-gsap.from(".hero p", {
     y: 50,
     opacity: 0,
-    duration: 1,
-    delay: .5
+    duration: 0.9,
+    delay: 0.15
+});
+
+gsap.from(".hero-description", {
+    y: 24,
+    opacity: 0,
+    duration: 0.8,
+    delay: 0.3
+});
+
+gsap.from(".hero-tags", {
+    y: 18,
+    opacity: 0,
+    duration: 0.8,
+    delay: 0.4
 });
 
 gsap.from(".hero-buttons", {
-    y: 40,
+    y: 18,
     opacity: 0,
-    duration: 1,
-    delay: .8
+    duration: 0.8,
+    delay: 0.5
 });
 
 /* ==============================
@@ -56,411 +57,78 @@ gsap.from(".hero-buttons", {
 ============================== */
 
 gsap.utils.toArray(
-    gsap.utils.toArray(`
-.timeline-item,
-.project-card,
-.skills-grid div,
-.arch-card,
-.stat-card
-`).forEach(item => {
-
-        gsap.from(item, {
-
-            y: 80,
-            opacity: 0,
-
-            duration: 1,
-
-            scrollTrigger: {
-                trigger: item,
-                start: "top 85%"
-            }
-
-        });
-
-    }));
-
-/* ==============================
-   STAGGER PROJECTS
-============================== */
-
-gsap.from(".project-card", {
-
-    scrollTrigger: {
-        trigger: "#projects"
-    },
-
-    opacity: 0,
-    y: 100,
-
-    stagger: .2,
-    duration: 1
-
+    ".timeline-item, .project-card, .skills-category, .highlight-card, .value-card"
+).forEach((item) => {
+    gsap.from(item, {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+            trigger: item,
+            start: "top 88%"
+        }
+    });
 });
 
 /* ==============================
    NAVBAR SCROLL EFFECT
 ============================== */
 
+const navbar = document.querySelector(".navbar");
+
 window.addEventListener("scroll", () => {
+    if (!navbar) return;
 
-    const navbar =
-        document.querySelector(".navbar");
-
-    if (window.scrollY > 50) {
-
-        navbar.style.background =
-            "rgba(8,11,16,.95)";
-
-        navbar.style.backdropFilter =
-            "blur(25px)";
-
+    if (window.scrollY > 40) {
+        navbar.style.background = "rgba(8, 11, 16, 0.92)";
+        navbar.style.backdropFilter = "blur(18px)";
     } else {
-
-        navbar.style.background =
-            "rgba(8,11,16,.85)";
+        navbar.style.background = "rgba(8, 11, 16, 0.78)";
+        navbar.style.backdropFilter = "blur(14px)";
     }
-
 });
-
-/* ==============================
-   COMMAND PALETTE
-============================== */
-
-const palette =
-    document.getElementById("palette");
-
-document.addEventListener(
-    "keydown",
-    (e) => {
-
-        if (
-            e.ctrlKey &&
-            e.key === "k"
-        ) {
-
-            e.preventDefault();
-
-            palette.classList.toggle(
-                "hidden"
-            );
-
-        }
-
-        if (
-            e.key === "Escape"
-        ) {
-
-            palette.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
 
 /* ==============================
    ACTIVE NAVIGATION
 ============================== */
 
-const sections =
-    document.querySelectorAll("section");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navbar a");
 
-const navLinks =
-    document.querySelectorAll(
-        ".navbar a"
-    );
+window.addEventListener("scroll", () => {
+    let current = "";
 
-window.addEventListener(
-    "scroll",
-    () => {
-
-        let current = "";
-
-        sections.forEach(section => {
-
-            const sectionTop =
-                section.offsetTop;
-
-            if (
-                pageYOffset >=
-                sectionTop - 200
-            ) {
-
-                current =
-                    section.getAttribute(
-                        "id"
-                    );
-
-            }
-
-        });
-
-        navLinks.forEach(link => {
-
-            link.classList.remove(
-                "active"
-            );
-
-            if (
-                link.href.includes(
-                    current
-                )
-            ) {
-
-                link.classList.add(
-                    "active"
-                );
-
-            }
-
-        });
-
-    }
-);
-
-/* ==============================
-   MOUSE GLOW EFFECT
-============================== */
-
-const glow =
-    document.createElement("div");
-
-glow.classList.add(
-    "mouse-glow"
-);
-
-document.body.appendChild(
-    glow
-);
-
-document.addEventListener(
-    "mousemove",
-    e => {
-
-        glow.style.left =
-            e.clientX + "px";
-
-        glow.style.top =
-            e.clientY + "px";
-
-    }
-);
-
-/* ==============================
-   TYPEWRITER EFFECT
-============================== */
-
-const roles = [
-
-    "Senior Android Engineer",
-    "Jetpack Compose Expert",
-    "Performance Optimizer",
-    "Clean Architecture Advocate",
-    "OTT Streaming Specialist"
-
-];
-
-let roleIndex = 0;
-
-let charIndex = 0;
-
-const roleElement =
-    document.getElementById(
-        "typewriter"
-    );
-
-function typeRole() {
-
-    if (!roleElement) return;
-
-    roleElement.textContent =
-        roles[roleIndex]
-            .substring(
-                0,
-                charIndex++
-            );
-
-    if (
-        charIndex >
-        roles[roleIndex].length
-    ) {
-
-        setTimeout(() => {
-
-            charIndex = 0;
-
-            roleIndex++;
-
-            if (
-                roleIndex >=
-                roles.length
-            ) {
-
-                roleIndex = 0;
-
-            }
-
-        }, 1500);
-
-    }
-
-}
-
-setInterval(
-    typeRole,
-    120
-);
-
-/* ==============================
-   PARALLAX HERO GLOW
-============================== */
-
-document.addEventListener(
-    "mousemove",
-    (e) => {
-
-        const x =
-            e.clientX / window.innerWidth;
-
-        const y =
-            e.clientY / window.innerHeight;
-
-        gsap.to(
-            "body::before",
-            {
-                x: x * 30,
-                y: y * 30
-            }
-        );
-
-    }
-);
-
-tsParticles.load("particles-js", {
-    particles: {
-        number: {
-            value: 50
-        },
-        color: {
-            value: "#00ffc8"
-        },
-        links: {
-            enable: true,
-            distance: 150,
-            color: "#00ffc8",
-            opacity: .2
-        },
-        move: {
-            enable: true,
-            speed: 1
+    sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 180) {
+            current = section.getAttribute("id") || "";
         }
-    }
-});
-
-const cursor =
-    document.querySelector(
-        ".cursor"
-    );
-
-document.addEventListener(
-    "mousemove",
-    e => {
-
-        cursor.style.left =
-            e.clientX + "px";
-
-        cursor.style.top =
-            e.clientY + "px";
-
     });
 
-const hamburger =
-    document.querySelector(".hamburger");
-
-hamburger.addEventListener("click", () => {
-
-    navLinks.classList.toggle("active");
-
+    navLinks.forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        link.classList.toggle("active", href === `#${current}`);
+    });
 });
 
-const modal =
-    document.getElementById("projectModal");
+/* ==============================
+   MOBILE NAVIGATION
+============================== */
 
-document
-    .querySelectorAll(".project-card")
-    .forEach(card => {
+const hamburger = document.querySelector(".hamburger");
+const navMenu = document.querySelector(".nav-links");
 
-        card.addEventListener("click", () => {
+if (hamburger && navMenu) {
+    hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        hamburger.classList.toggle("active");
+    });
 
-            modal.style.display = "block";
-
-            document
-                .getElementById("modalTitle")
-                .innerText =
-                card.dataset.title;
-
-            document
-                .getElementById("modalDescription")
-                .innerText =
-                card.dataset.description;
-
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
         });
-
     });
-
-document
-    .querySelector(".close-modal")
-    .onclick = () => {
-
-        modal.style.display = "none";
-
-    };
-
-emailjs.init("1m_hADnhvfU-s7CYq");
-
-document
-    .getElementById("contact-form")
-    .addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        const submitBtn =
-            document.querySelector(".submit-btn");
-
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Sending...";
-
-        const templateParams = {
-            user_name: this.user_name.value,
-            user_email: this.user_email.value,
-            message: this.message.value
-        };
-
-        emailjs.send(
-            "YOUR_SERVICE_ID",
-            "YOUR_TEMPLATE_ID",
-            templateParams
-        )
-            .then(() => {
-
-                alert("Message Sent Successfully!");
-
-                this.reset();
-
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Send Message";
-
-            })
-            .catch((error) => {
-
-                console.error(error);
-
-                alert("Failed to send message.");
-
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Send Message";
-            });
-
-    });
+}

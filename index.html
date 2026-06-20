@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-        Lanka Tarun | Senior Android Engineer
+        Lanka Tarun | Senior Android Engineer | Kotlin | Jetpack Compose
     </title>
 
     <link rel="stylesheet" href="styles.css">
@@ -15,19 +15,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-
-    <script src="https://unpkg.com/lenis@1.1.16/dist/lenis.min.js"></script>
-
+    <meta name="author" content="Lanka Tarun">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#080b10">
     <meta name="description"
-        content="Lanka Tarun - Senior Android Engineer specializing in Kotlin, Jetpack Compose, Clean Architecture and OTT Streaming.">
+        content="Senior Android Engineer with 4.6+ years of experience building scalable Kotlin apps, Jetpack Compose UIs, and OTT streaming products used by millions.">
 
-    <meta name="keywords" content="Android Developer,Kotlin,Jetpack Compose,Android Engineer">
+    <meta name="keywords"
+        content="Android Engineer, Senior Android Developer, Kotlin Developer, Jetpack Compose, Clean Architecture, MVVM, Android Studio, OTT Streaming, Performance Optimization, Mobile Engineer">
 
-    <meta property="og:title" content="Lanka Tarun Portfolio">
-
+    <meta property="og:title" content="Lanka Tarun | Senior Android Engineer">
+    <meta property="og:description"
+        content="Senior Android Engineer with 4.6+ years of experience building high-performance Android apps used by millions.">
+    <meta property="og:type" content="website">
     <meta property="og:image" content="assets/profile.png">
 
     <link rel="manifest" href="manifest.json">
@@ -36,17 +36,15 @@
 
 <body>
 
-    <div id="particles-js"></div>
-
     <!-- NAVBAR -->
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
 
         <div class="logo">
             LT
         </div>
 
-        <div class="hamburger">
+        <div class="hamburger" aria-label="Open navigation menu">
 
             <span></span>
             <span></span>
@@ -57,6 +55,8 @@
         <ul class="nav-links">
 
             <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Skills</a></li>
 
             <li><a href="#experience">Experience</a></li>
 
@@ -72,59 +72,102 @@
 
     <section class="hero">
 
-        <div class="hero-content">
+        <div class="hero-left">
 
             <div class="badge">
-                Available For Senior Android Roles
+                Available for Senior Android Roles
             </div>
 
-            <h1>
+            <div class="hero-heading-section">
 
-                Building
-                <span>Scalable</span>
+                <div>
+                    <h1>
+                        Senior Android Engineer
+                    </h1>
 
-                Android Systems
+                    <p class="hero-description">
+                        Android engineer with 4.6+ years of experience building fast,
+                        reliable apps for millions of users. I specialize in Kotlin,
+                        Jetpack Compose, Clean Architecture, and performance-focused
+                        mobile product development.
+                    </p>
 
-            </h1>
-            <p id="typewriter"></p>
+                    <div class="hero-tags">
+                        <span>Kotlin</span>
+                        <span>Jetpack Compose</span>
+                        <span>MVVM</span>
+                        <span>Coroutines</span>
+                        <span>Testing</span>
+                        <span>OTT Streaming</span>
+                    </div>
 
-            <p>
+                    <div class="hero-buttons">
 
-                Senior Android Engineer with 4+ years
-                of experience building OTT Streaming
-                and Enterprise Android Applications.
+                        <a href="#projects" class="btn-primary">
+                            View Projects
+                        </a>
 
-            </p>
+                        <a href="#contact" class="btn-secondary">
+                            Contact Me
+                        </a>
 
-            <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json" background="transparent"
-                speed="1" style="width:250px;height:250px" loop autoplay>
-            </lottie-player>
+                        <a href="assets/resume.pdf" download class="btn-primary">
+                            Download Resume
+                        </a>
 
-            <div class="hero-buttons">
+                        <a href="https://www.linkedin.com/in/tarun-lanka/" target="_blank" rel="noreferrer"
+                            class="btn-secondary">
+                            LinkedIn
+                        </a>
 
-                <a href="#projects" class="btn-primary">
+                    </div>
+                </div>
 
-                    View Projects
+                <div class="profile-image-wrapper">
 
-                </a>
+                    <img src="assets/profile.jpg" class="profile-image" alt="Lanka Tarun portrait">
 
-                <a href="#contact" class="btn-secondary">
+                    <div class="android-badge">
+                        Kotlin • Compose
+                    </div>
 
-                    Contact Me
+                </div>
 
-                </a>
+            </div>
 
-                <a href="assets/resume.pdf" download class="btn-primary">
+            <!-- Impact Metrics -->
+            <div class="about-highlights">
 
-                    Download Resume
+                <div class="highlight-card">
+                    <h3>4.6+</h3>
+                    <p>Years Experience</p>
+                </div>
 
-                </a>
+                <div class="highlight-card">
+                    <h3>40%</h3>
+                    <p>Faster App Launch</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3>20%</h3>
+                    <p>Crash Reduction</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3>50M+</h3>
+                    <p>OTT Users Reached</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3>90%+</h3>
+                    <p>Test Coverage</p>
+                </div>
 
             </div>
 
         </div>
-
     </section>
+
 
     <!-- ABOUT -->
 
@@ -135,9 +178,9 @@
         <div class="about-content">
 
             <p class="about-intro">
-                I am an <span>Android Engineer</span> with 4.6 years of experience
-                building scalable, high-performance mobile applications using Kotlin
-                and modern Android development practices.
+                Senior <span>Android Engineer</span> with 4.6+ years of experience
+                building scalable, high-performance mobile applications using Kotlin,
+                Jetpack Compose, and clean Android architecture.
             </p>
 
             <p>
@@ -148,33 +191,45 @@
                 clean architecture, performance optimization, and robust testing strategies.
             </p>
 
-            <div class="about-highlights">
-
-                <div class="highlight-card">
-                    <h3>4.6+</h3>
-                    <p>Years Experience</p>
-                </div>
-
-                <div class="highlight-card">
-                    <h3>40%</h3>
-                    <p>Launch Time Improvement</p>
-                </div>
-
-                <div class="highlight-card">
-                    <h3>20%</h3>
-                    <p>Crash Rate Reduction</p>
-                </div>
-
-                <div class="highlight-card">
-                    <h3>90%+</h3>
-                    <p>Test Coverage</p>
-                </div>
-
-            </div>
+            <ul class="about-highlights-list">
+                <li><strong>Role fit:</strong> Senior Android / Kotlin / Jetpack Compose</li>
+                <li><strong>Scale:</strong> Apps used by millions of users</li>
+                <li><strong>Impact:</strong> Faster startup, fewer crashes, stronger test coverage</li>
+            </ul>
+        </div>
     </section>
 
-    <section>
-        <h2>Core Expertise</h2>
+    <section class="value-section">
+
+        <h2>Why Teams Hire Me</h2>
+
+        <div class="value-grid">
+
+            <div class="value-card">
+                <h3>Performance Optimization</h3>
+                <p>Improved Android startup performance by 40%.</p>
+            </div>
+
+            <div class="value-card">
+                <h3>Scalable Architecture</h3>
+                <p>Built maintainable applications using Clean Architecture and MVVM.</p>
+            </div>
+
+            <div class="value-card">
+                <h3>Production Reliability</h3>
+                <p>Reduced crashes and improved stability for millions of users.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="skills">
+        <h2>Core Skills</h2>
+        <p class="skills-summary">
+            Strong fit for senior Android, Kotlin, and mobile platform roles focused on
+            scalability, clean architecture, and user experience.
+        </p>
 
         <div class="skills-category">
             <h4>Android Development</h4>
@@ -401,15 +456,13 @@
                     </h3>
 
                     <p>
-                        Interested in Android development, collaboration,
-                        or hiring opportunities? Let's talk.
+                        Open to senior Android, Kotlin, and product-focused mobile roles.
+                        Let's talk about building high-impact apps together.
                     </p>
 
                 </div>
 
-                <form id="contact-form"
-                    action="https://formsubmit.co/tarunlanka7@gmail.com"
-                    method="POST">
+                <form id="contact-form" action="https://formsubmit.co/tarunlanka7@gmail.com" method="POST">
 
                     <div class="input-group">
                         <input type="text" name="name" placeholder="Your Name" required>
@@ -429,8 +482,6 @@
                     <button type="submit" class="btn-primary submit-btn">
                         Send Message
                     </button>
-
-                </form>
 
                 </form>
 
@@ -462,98 +513,10 @@
 
     </footer>
 
-    <div class="cursor"></div>
-
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.16/dist/lenis.min.js"></script>
     <script src="script.js"></script>
-
-    <script type="module">
-
-        import * as THREE from
-            'https://cdn.skypack.dev/three';
-
-        const scene = new THREE.Scene();
-
-        const camera =
-            new THREE.PerspectiveCamera(
-                75,
-                400 / 600,
-                0.1,
-                1000
-            );
-
-        const renderer =
-            new THREE.WebGLRenderer({
-                alpha: true,
-                antialias: true
-            });
-
-        renderer.setSize(400, 600);
-
-        document
-            .getElementById("three-phone")
-            .appendChild(renderer.domElement);
-
-        const geometry =
-            new THREE.BoxGeometry(
-                2,
-                4,
-                0.2
-            );
-
-        const material =
-            new THREE.MeshStandardMaterial({
-                color: "#00ffc8",
-                wireframe: true
-            });
-
-        const phone =
-            new THREE.Mesh(
-                geometry,
-                material
-            );
-
-        scene.add(phone);
-
-        const light =
-            new THREE.PointLight(
-                0xffffff,
-                2
-            );
-
-        light.position.set(
-            5,
-            5,
-            5
-        );
-
-        scene.add(light);
-
-        camera.position.z = 5;
-
-        function animate() {
-
-            requestAnimationFrame(
-                animate
-            );
-
-            phone.rotation.y += .01;
-            phone.rotation.x += .005;
-
-            renderer.render(
-                scene,
-                camera
-            );
-
-        }
-
-        animate();
-
-    </script>
-
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
 </body>
 
 </html>
